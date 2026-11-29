@@ -70,8 +70,6 @@ cask "geotag"
 cask "helium-browser"
 # Controller for Insta360 webcams
 cask "insta360-link-controller"
-# Full TeX Live distribution with GUI applications
-cask "mactex"
 # Open-source software for live streaming and screen recording
 cask "obs"
 # Replacement for Docker Desktop
