@@ -88,6 +88,24 @@ auto-format = false
 
 [[language]]
 name = "toml"
+file-types = [
+  # Defaults
+  "toml",
+  { glob = "pdm.lock" },
+  { glob = "poetry.lock" },
+  { glob = "Cargo.lock" },
+  { glob = "uv.lock" },
+  { glob = "containers.conf" },
+  { glob = "containers.conf.d/*.conf" },
+  { glob = "containers.conf.modules/*.conf" },
+  { glob = "mounts.conf" },
+  { glob = "policy.conf" },
+  { glob = "registries.conf" },
+  { glob = "storage.conf" },
+  { glob = "staticcheck.conf" },
+  # Mine
+  { glob = "*.toml.symlink" },
+]
 language-servers = [
   "tombi",
   "typos",
@@ -136,4 +154,32 @@ name = "latex"
 language-servers = [
   "texlab",
   "typos",
+]
+
+[[language]]
+name = "fish"
+file-types = ["fish", { glob = "*.fish.symlink" }]
+
+[[language]]
+name = "yaml"
+file-types = [
+  # Defaults
+  "yml",
+  "yaml",
+  { glob = ".prettierrc" },
+  { glob = ".clangd" },
+  { glob = ".clang-format" },
+  { glob = ".clang-tidy" },
+  { glob = ".gem/credentials" },
+  { glob = ".kube/config" },
+  { glob = ".kube/kuberc" },
+  { glob = "yarn.lock" },
+  "sublime-syntax",
+  "bu",
+  { glob = ".stylelintrc" },  # https://stylelint.io/user-guide/configure/
+  { glob = ".puppeteerrc" },  # https://pptr.dev/guides/configuration
+  { glob = ".bundle/config" },  # https://bundler.io/v4.0/man/bundle-config.1.html
+  # Mine
+  { glob = "*.yaml.symlink" },
+  { glob = "*.yml.symlink" },
 ]
