@@ -1,3 +1,0 @@
-function todo --description 'add tasks to todoist for today'
-    todoist add --date today "$argv"
-end
