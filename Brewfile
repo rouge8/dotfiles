@@ -134,8 +134,6 @@ cask "font-codicon"
 cask "font-fira-code-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-# Web browser
-cask "google-chrome"
 # Menu bar calendar
 cask "itsycal"
 # Tool to prevent the system from going into sleep mode
