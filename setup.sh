@@ -19,19 +19,8 @@ cd ~/.dotfiles.public
 # Install 'em all
 brew bundle install
 
-# VirtualFish
-vf install compat_aliases
-
-# Rust
-rustup --version || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | bash -s -- --no-modify-path
-rustup toolchain install stable nightly
-rustup component add rust-src rustfmt clippy llvm-tools rust-analyzer
-
 # Mise
 mise install --yes
-
-# Various things
-make -j$(nproc)
 
 # Make some directories
 mkdir -p ~/tmp ~/forks ~/src
@@ -100,7 +89,6 @@ killall Dock
 killall Finder
 
 # Menu bar
-open /System/Library/CoreServices/Menu\ Extras/TimeMachine.menu
 defaults write com.apple.TextInputMenu visible -bool true
 defaults write com.apple.menuextra.clock DateFormat -string "EEE HH:mm:ss"
 
