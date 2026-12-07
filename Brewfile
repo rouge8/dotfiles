@@ -1,4 +1,3 @@
-tap "homebrew/cask"
 # Run your GitHub Actions locally
 brew "act"
 # Code searching, linting, rewriting
