@@ -40,7 +40,7 @@ chsh -s "$FISH_BIN"
 defaults write com.apple.terminal Shell /bin/zsh
 
 # Docker
-echo '{"credsStore": "osxkeychain", "cliPluginsExtraDirs": ["/opt/homebrew/lib/docker/cli-plugins"]}' > ~/.docker/config.json
+echo '{"cliPluginsExtraDirs": ["/opt/homebrew/lib/docker/cli-plugins"]}' > ~/.docker/config.json
 brew services start docuum
 
 #######################
