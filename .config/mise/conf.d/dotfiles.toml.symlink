@@ -29,8 +29,6 @@ icloud_dir = "{{ env.HOME }}/Library/Mobile Documents/com~apple~CloudDocs"
 "{{ vars.dotfiles_dir }}" = { url = "git@github.com:rouge8/dotfiles.git" }
 
 [bootstrap.packages]
-# Run your GitHub Actions locally
-"brew:act" = "latest"
 # Code searching, linting, rewriting
 "brew:ast-grep" = "latest"
 # Terminal bandwidth utilization tool
@@ -47,8 +45,6 @@ icloud_dir = "{{ env.HOME }}/Library/Mobile Documents/com~apple~CloudDocs"
 "brew:ctop" = "latest"
 # Tool for exploring each layer in a docker image
 "brew:dive" = "latest"
-# Perform least recently used (LRU) eviction of Docker images
-"brew:docuum" = "latest"
 # More intuitive version of du in rust
 "brew:dust" = "latest"
 # General purpose Language Server
@@ -67,8 +63,6 @@ icloud_dir = "{{ env.HOME }}/Library/Mobile Documents/com~apple~CloudDocs"
 "brew:gh" = "latest"
 # Distributed revision control system
 "brew:git" = "latest"
-# High-velocity, monorepo-scale workflow for Git
-"brew:git-branchless" = "latest"
 # Command-line tool to delete merged Git branches
 "brew:git-delete-merged-branches" = "latest"
 # Syntax-highlighting pager for git and diff output
@@ -77,8 +71,6 @@ icloud_dir = "{{ env.HOME }}/Library/Mobile Documents/com~apple~CloudDocs"
 "brew:gnu-sed" = "latest"
 # GNU implementation of time utility
 "brew:gnu-time" = "latest"
-# Open source programming language to build simple/reliable/efficient software
-"brew:go" = "latest"
 # Post-modern modal text editor
 "brew:helix" = "latest"
 # Command-line hex viewer
@@ -91,8 +83,6 @@ icloud_dir = "{{ env.HOME }}/Library/Mobile Documents/com~apple~CloudDocs"
 "brew:jq" = "latest"
 # Pager program similar to more
 "brew:less" = "latest"
-# Language Server for the Lua language
-"brew:lua-language-server" = "latest"
 # Utility for directing compilation
 "brew:make" = "latest"
 # Polyglot runtime manager (asdf rust clone)
@@ -103,30 +93,18 @@ icloud_dir = "{{ env.HOME }}/Library/Mobile Documents/com~apple~CloudDocs"
 "brew:node" = "latest"
 # HTTP load generator, inspired by rakyll/hey with tui animation
 "brew:oha" = "latest"
-# PostgreSQL syntax beautifier
-"brew:pgformatter" = "latest"
 # Pre-commit re-implemented in Rust
 "brew:prek" = "latest"
-# Code formatter for JavaScript, CSS, JSON, GraphQL, Markdown, YAML
-"brew:prettier" = "latest"
 # Fast type checker and IDE for Python
 "brew:pyrefly" = "latest"
 # Search tool like grep and The Silver Searcher
 "brew:ripgrep" = "latest"
 # Extremely fast Python linter, written in Rust
 "brew:ruff" = "latest"
-# Fast and accurate code counter with complexity and COCOMO estimates
-"brew:scc" = "latest"
-# Intuitive find & replace CLI
-"brew:sd" = "latest"
 # Autoformat shell script source code
 "brew:shfmt" = "latest"
 # Cross-shell prompt for astronauts
 "brew:starship" = "latest"
-# Opinionated Lua code formatter
-"brew:stylua" = "latest"
-# LSP for TailwindCSS
-"brew:tailwindcss-language-server" = "latest"
 # OpenTofu Language Server
 "brew:tofu-ls" = "latest"
 # Program that allows you to count code, quickly
@@ -137,8 +115,6 @@ icloud_dir = "{{ env.HOME }}/Library/Mobile Documents/com~apple~CloudDocs"
 "brew:tree" = "latest"
 # Text manipulation and cutting tool
 "brew:tuc" = "latest"
-# Extremely fast Python type checker, written in Rust
-"brew:ty" = "latest"
 # Language Server Protocol implementation for TypeScript wrapping tsserver
 "brew:typescript-language-server" = "latest"
 # Source code spell checker
@@ -147,8 +123,6 @@ icloud_dir = "{{ env.HOME }}/Library/Mobile Documents/com~apple~CloudDocs"
 "brew:typos-lsp" = "latest"
 # Extremely fast Python package installer and resolver, written in Rust
 "brew:uv" = "latest"
-# Python virtual environment manager for the fish shell
-"brew:virtualfish" = "latest"
 # Internet file retriever
 "brew:wget" = "latest"
 # Friendly and fast tool for sending HTTP requests
@@ -159,10 +133,6 @@ icloud_dir = "{{ env.HOME }}/Library/Mobile Documents/com~apple~CloudDocs"
 "brew:yq" = "latest"
 # In terminal graphical metrics for your *nix system
 "brew:zenith" = "latest"
-# Web browser
-"brew-cask:firefox" = "latest"
-"brew-cask:font-codicon" = "latest"
-"brew-cask:font-fira-code-nerd-font" = "latest"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 "brew-cask:ghostty" = "latest"
 # Menu bar calendar
@@ -177,12 +147,6 @@ icloud_dir = "{{ env.HOME }}/Library/Mobile Documents/com~apple~CloudDocs"
 "brew-cask:rocket" = "latest"
 # Open-source code editor
 "brew-cask:visual-studio-code" = "latest"
-
-[bootstrap.hooks.post-packages]
-run = [
-  # Enable Docuum to clean up Docker images
-  "brew services start docuum",
-]
 
 [bootstrap.user]
 login_shell = "fish"
