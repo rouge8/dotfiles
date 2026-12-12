@@ -1,0 +1,102 @@
+[settings]
+experimental = true
+
+[tools]
+python = "3.15.2"
+"pypi:ipython" = { version = "latest", with = ["httpx2", "attrs"] }
+# https://github.com/vuejs/language-tools/discussions/5455
+"npm:@vue/language-server" = { version = "3.0.11", allow_exotic_deps = [
+  "@emmetio/css-parser",
+], trust_policy_excludes = [
+  "@vue/language-server@3.0.11",
+  "@vue/language-core@3.0.11",
+  "@vue/language-service@3.0.11",
+  "@vue/typescript-plugin@3.0.11",
+] }
+# https://github.com/helix-editor/helix/discussions/10412#discussioncomment-10285256
+"npm:vscode-langservers-extracted" = "4.8.0"
+
+[vars]
+dotfiles_dir = "{{ env.HOME }}/.dotfiles.public"
+icloud_dir = "{{ env.HOME }}/Library/Mobile Documents/com~apple~CloudDocs"
+
+[bootstrap.directories."~/tmp"]
+[bootstrap.directories."~/forks"]
+[bootstrap.directories."~/src"]
+
+[bootstrap.repos]
+"~/.dotfiles.base" = { url = "git@github.com:rouge8/dotfiles-base.git" }
+"{{ vars.dotfiles_dir }}" = { url = "git@github.com:rouge8/dotfiles.git" }
+
+[bootstrap.packages]
+"brew:fish" = "latest"
+
+[bootstrap.hooks.post-packages]
+run = [
+  # Install all Homebrew packages
+  "cd {{ vars.dotfiles_dir }} && brew bundle install",
+  # Enable Docuum to clean up Docker images
+  "brew services start docuum",
+]
+
+[bootstrap.user]
+login_shell = "fish"
+
+[tasks.bootstrap]
+run = [
+  # Make iCloud easier to access
+  'ln -sfn "{{ vars.icloud_dir }}" "{{ env.HOME }}/iCloud"',
+  # Don't hide ~/Library
+  'chflags nohidden "{{ env.HOME }}/Library"',
+  # Configure screensaver idle time and immediate screen lock
+  """
+defaults -currentHost write com.apple.screensaver idleTime -int 1200
+
+if ! sysadminctl -screenLock status 2>&1 | grep -q "screenLock delay is immediate"; then
+  echo "Configuring 'Require password immediately after screensaver'..."
+  if ! sysadminctl -screenLock immediate -password -; then
+    echo "Warning: macOS blocked sysadminctl (MKBDeviceSetGracePeriod). Verify 'Require password after screen saver begins' is set to 'Immediately' in System Settings -> Lock Screen."
+  fi
+fi
+  """,
+  # Configure Moom
+  'defaults import com.manytricks.Moom "{{ vars.dotfiles_dir }}/misc/Moom.plist"',
+]
+
+[bootstrap.settings.macos.dock]
+tilesize = 40
+magnification = true
+largesize = 100
+
+[bootstrap.settings.macos.finder]
+show_pathbar = true
+show_all_files = true
+
+[bootstrap.settings.macos.keyboard]
+automatic_spelling_correction = false
+automatic_capitalization = false
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+AppleShowScrollBars = "Always"
+NSAutomaticPeriodSubstitutionEnabled = false
+# Enable Tab in all controls
+AppleKeyboardUIMode = 3
+# No natural scrolling
+"com.apple.swipescrolldirection" = false
+
+[bootstrap.settings.macos.defaults]
+# Menu bar
+"com.apple.TextInputMenu" = { visible = true }
+"com.apple.menuextra.clock" = { DateFormat = "EEE HH:mm:ss" }
+# Use zsh in Terminal.app in case Fish is broken
+"com.apple.terminal" = { Shell = "/bin/zsh" }
+
+# Remap Caps Lock to Left Control
+[bootstrap.macos.launchd.agents.remap-capslock]
+program = "/usr/bin/hidutil"
+args = [
+  "property",
+  "--set",
+  '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x700000039,"HIDKeyboardModifierMappingDst":0x7000000E0}]}'
+]
+run_at_load = true
