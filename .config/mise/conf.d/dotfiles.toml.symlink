@@ -57,6 +57,8 @@ icloud_dir = "{{ env.HOME }}/Library/Mobile Documents/com~apple~CloudDocs"
 "brew:fd" = "latest"
 # User-friendly command-line shell for UNIX-like operating systems
 "brew:fish" = "latest"
+# LSP implementation for the fish shell language
+"brew:fish-lsp" = "latest"
 # Command-line fuzzy finder written in Go
 "brew:fzf" = "latest"
 # GitHub command-line tool
