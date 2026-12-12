@@ -15,6 +15,3 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
   && ~/bin/dotfiles install
 
 mise bootstrap
-
-# TODO: keyboard input sources shortcuts
-# TODO: keyboard input sources
