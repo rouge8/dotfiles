@@ -72,6 +72,15 @@ largesize = 100
 show_pathbar = true
 show_all_files = true
 
+[bootstrap.settings.macos.login_items]
+apps = [
+  "/Applications/Itsycal.app",
+  "/Applications/KeepingYouAwake.app",
+  "/Applications/Moom.app",
+  "/Applications/Rocket.app",
+  "/Applications/Tailscale.app",
+]
+
 [bootstrap.settings.macos.keyboard]
 automatic_spelling_correction = false
 automatic_capitalization = false

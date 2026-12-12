@@ -16,8 +16,5 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 
 mise bootstrap
 
-# TODO: Dock layout
 # TODO: keyboard input sources shortcuts
 # TODO: keyboard input sources
-# TODO: time machine menu bar
-# TODO: things in menu bar that launch at startup
