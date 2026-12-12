@@ -29,12 +29,157 @@ icloud_dir = "{{ env.HOME }}/Library/Mobile Documents/com~apple~CloudDocs"
 "{{ vars.dotfiles_dir }}" = { url = "git@github.com:rouge8/dotfiles.git" }
 
 [bootstrap.packages]
+# Run your GitHub Actions locally
+"brew:act" = "latest"
+# Code searching, linting, rewriting
+"brew:ast-grep" = "latest"
+# Terminal bandwidth utilization tool
+"brew:bandwhich" = "latest"
+# Clone of cat(1) with syntax highlighting and Git integration
+"brew:bat" = "latest"
+# Bash scripts that integrate bat with various command-line tools
+"brew:bat-extras" = "latest"
+# New way to see and navigate directory trees
+"brew:broot" = "latest"
+# GNU File, Shell, and Text utilities
+"brew:coreutils" = "latest"
+# Top-like interface for container metrics
+"brew:ctop" = "latest"
+# Tool for exploring each layer in a docker image
+"brew:dive" = "latest"
+# Perform least recently used (LRU) eviction of Docker images
+"brew:docuum" = "latest"
+# More intuitive version of du in rust
+"brew:dust" = "latest"
+# General purpose Language Server
+"brew:efm-langserver" = "latest"
+# Run arbitrary commands when files change
+"brew:entr" = "latest"
+# Fast, partial replacement for codemod (find/replace tool for programmers)
+"brew:fastmod" = "latest"
+# Simple, fast and user-friendly alternative to find
+"brew:fd" = "latest"
+# User-friendly command-line shell for UNIX-like operating systems
 "brew:fish" = "latest"
+# Command-line fuzzy finder written in Go
+"brew:fzf" = "latest"
+# GitHub command-line tool
+"brew:gh" = "latest"
+# Distributed revision control system
+"brew:git" = "latest"
+# High-velocity, monorepo-scale workflow for Git
+"brew:git-branchless" = "latest"
+# Command-line tool to delete merged Git branches
+"brew:git-delete-merged-branches" = "latest"
+# Syntax-highlighting pager for git and diff output
+"brew:git-delta" = "latest"
+# GNU implementation of the famous stream editor
+"brew:gnu-sed" = "latest"
+# GNU implementation of time utility
+"brew:gnu-time" = "latest"
+# Open source programming language to build simple/reliable/efficient software
+"brew:go" = "latest"
+# Post-modern modal text editor
+"brew:helix" = "latest"
+# Command-line hex viewer
+"brew:hexyl" = "latest"
+# Command-line benchmarking tool
+"brew:hyperfine" = "latest"
+# Tools and libraries to manipulate images in many formats
+"brew:imagemagick" = "latest"
+# Lightweight and flexible command-line JSON processor
+"brew:jq" = "latest"
+# Pager program similar to more
+"brew:less" = "latest"
+# Language Server for the Lua language
+"brew:lua-language-server" = "latest"
+# Utility for directing compilation
+"brew:make" = "latest"
+# Polyglot runtime manager (asdf rust clone)
+"brew:mise" = "latest"
+# Ambitious Vim-fork focused on extensibility and agility
+"brew:neovim" = "latest"
+# Platform built on V8 to build network applications
+"brew:node" = "latest"
+# HTTP load generator, inspired by rakyll/hey with tui animation
+"brew:oha" = "latest"
+# PostgreSQL syntax beautifier
+"brew:pgformatter" = "latest"
+# Pre-commit re-implemented in Rust
+"brew:prek" = "latest"
+# Code formatter for JavaScript, CSS, JSON, GraphQL, Markdown, YAML
+"brew:prettier" = "latest"
+# Fast type checker and IDE for Python
+"brew:pyrefly" = "latest"
+# Search tool like grep and The Silver Searcher
+"brew:ripgrep" = "latest"
+# Extremely fast Python linter, written in Rust
+"brew:ruff" = "latest"
+# Fast and accurate code counter with complexity and COCOMO estimates
+"brew:scc" = "latest"
+# Intuitive find & replace CLI
+"brew:sd" = "latest"
+# Autoformat shell script source code
+"brew:shfmt" = "latest"
+# Cross-shell prompt for astronauts
+"brew:starship" = "latest"
+# Opinionated Lua code formatter
+"brew:stylua" = "latest"
+# LSP for TailwindCSS
+"brew:tailwindcss-language-server" = "latest"
+# OpenTofu Language Server
+"brew:tofu-ls" = "latest"
+# Program that allows you to count code, quickly
+"brew:tokei" = "latest"
+# Generic Python virtualenv management and test command-line tool
+"brew:tox" = "latest"
+# Display directories as trees (with optional color/HTML output)
+"brew:tree" = "latest"
+# Text manipulation and cutting tool
+"brew:tuc" = "latest"
+# Extremely fast Python type checker, written in Rust
+"brew:ty" = "latest"
+# Language Server Protocol implementation for TypeScript wrapping tsserver
+"brew:typescript-language-server" = "latest"
+# Source code spell checker
+"brew:typos-cli" = "latest"
+# Language Server for typos-cli
+"brew:typos-lsp" = "latest"
+# Extremely fast Python package installer and resolver, written in Rust
+"brew:uv" = "latest"
+# Python virtual environment manager for the fish shell
+"brew:virtualfish" = "latest"
+# Internet file retriever
+"brew:wget" = "latest"
+# Friendly and fast tool for sending HTTP requests
+"brew:xh" = "latest"
+# Linter for YAML files
+"brew:yamllint" = "latest"
+# Process YAML, JSON, XML, CSV and properties documents from the CLI
+"brew:yq" = "latest"
+# In terminal graphical metrics for your *nix system
+"brew:zenith" = "latest"
+# Web browser
+"brew-cask:firefox" = "latest"
+"brew-cask:font-codicon" = "latest"
+"brew-cask:font-fira-code-nerd-font" = "latest"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+"brew-cask:ghostty" = "latest"
+# Menu bar calendar
+"brew-cask:itsycal" = "latest"
+# Tool to prevent the system from going into sleep mode
+"brew-cask:keepingyouawake" = "latest"
+# Utility to move and zoom windows—on one display
+"brew-cask:moom" = "latest"
+# Calculator and converter application
+"brew-cask:numi" = "latest"
+# Emoji picker optimised for blind people
+"brew-cask:rocket" = "latest"
+# Open-source code editor
+"brew-cask:visual-studio-code" = "latest"
 
 [bootstrap.hooks.post-packages]
 run = [
-  # Install all Homebrew packages
-  "cd {{ vars.dotfiles_dir }} && brew bundle install",
   # Enable Docuum to clean up Docker images
   "brew services start docuum",
 ]
