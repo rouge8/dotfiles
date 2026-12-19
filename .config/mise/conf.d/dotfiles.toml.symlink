@@ -217,6 +217,6 @@ program = "/usr/bin/hidutil"
 args = [
   "property",
   "--set",
-  '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x700000039,"HIDKeyboardModifierMappingDst":0x7000000E0}]}'
+  '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x700000039,"HIDKeyboardModifierMappingDst":0x7000000E0}]}',
 ]
 run_at_load = true
